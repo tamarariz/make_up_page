@@ -1,0 +1,20 @@
+import { visionTool } from "@sanity/vision";
+import { defineConfig } from "sanity";
+import { structureTool } from "sanity/structure";
+
+import { schemaTypes } from "./src/sanity/schemaTypes";
+
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "replace-me";
+const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
+
+export default defineConfig({
+  name: "makeup_artist_studio",
+  title: "[BRAND NAME] Studio",
+  projectId,
+  dataset,
+  basePath: "/studio",
+  plugins: [structureTool(), visionTool()],
+  schema: {
+    types: schemaTypes
+  }
+});
